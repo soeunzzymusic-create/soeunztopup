@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOEUNZ TOP-UP — Instant Game Top-Up</title>
+  <meta name="description" content="SOEUNZ TOP-UP — សេវាបញ្ចូលហ្គេមរហ័ស ទំនុកចិត្ត ២៤/៧ ជាមួយការទូទាត់ ABA KHQR។" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome & MDB UI Kit & Swiper CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/mdb-ui-kit@9.3.0/css/mdb.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.3.0/swiper-bundle.min.css" />
+
+  <style>
+    /* =====================================================================
+       1. BLUE + GOLD LUXURY THEME VARIABLES (កែពណ៌នៅទីនេះ)
+       ===================================================================== */
+    :root {
+      --primary-color: #0ea5e9;        /* ខៀវភ្លឺ (Luxury Sky/Blue) */
+      --secondary-color: #1d4ed8;      /* ខៀវជ្រៅ (Royal Blue) */
+      --gold-light: #fde68a;           /* មាសស្រាល */
+      --gold-main: #fbbf24;            /* មាសគោល */
+      --gold-dark: #d97706;            /* មាសចាស់ */
+
+      --bg-gradient: linear-gradient(155deg, #06132b 0%, #0b2452 45%, #071938 100%);
+      --navbar-bg: rgba(6, 19, 43, 0.94);
+      --surface-card: #ffffff;
+      --text-color: #0b1933;
+      --text-muted: #52637a;
+
+      --btn-gold: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #fde68a 100%);
+      --btn-gold-hover: linear-gradient(135deg, #d97706 0%, #f59e0b 60%, #fbbf24 100%);
+      --btn-blue: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      --selected-bg: linear-gradient(135deg, #0b2452 0%, #1d4ed8 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      font-family: 'Kantumruy Pro', 'Outfit', sans-serif;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       2. TOP PROGRESS BAR & CHRISTMAS EFFECT (LIGHTS + SNOW)
+       ===================================================================== */
+    .nav-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2000;
+      height: 3px;
+      width: 0;
+      background: var(--gold-main);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: width 0.3s ease-out, opacity 0.2s;
+    }
+    .nav-progress[data-active] {
+      opacity: 1;
+    }
+
+    /* Christmas Hanging Lights under Navbar */
+    .christmas-lights {
+      position: fixed;
+      top: var(--xmas-hang, 64px);
+      left: 0;
+      width: 100%;
+      height: 34px;
+      z-index: 1020;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .christmas-lights__wire {
+      width: 100%;
+      height: 18px;
+      stroke: rgba(251, 191, 36, 0.55);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .christmas-bulb {
+      position: absolute;
+      top: 8px;
+      width: 9px;
+      height: 13px;
+      border-radius: 50% 50% 45% 45%;
+      transform: translateX(-50%);
+      animation: bulb-glow 1.8s infinite ease-in-out;
+    }
+    .christmas-bulb.red {
+      background: #ef4444;
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.85);
+    }
+    .christmas-bulb.gold {
+      background: #fbbf24;
+      box-shadow: 0 3px 10px rgba(251, 191, 36, 0.95);
+    }
+    .christmas-bulb.cyan {
+      background: #38bdf8;
+      box-shadow: 0 3px 10px rgba(56, 189, 248, 0.85);
+    }
+    .christmas-bulb.emerald {
+      background: #10b981;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.85);
+    }
+    @keyframes bulb-glow {
+      0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.45; transform: translateX(-50%) scale(0.88); }
+    }
+
+    /* Subtle Snowfall Effect */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1015;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 6px rgba(253, 230, 138, 0.6);
+      animation: snow-fall linear infinite;
+    }
+    @keyframes snow-fall {
+      0% { transform: translateY(-10px) translateX(0); }
+      50% { transform: translateY(50vh) translateX(14px); }
+      100% { transform: translateY(105vh) translateX(-10px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .christmas-lights, .snow-container { display: none; }
+    }
+
+    /* =====================================================================
+       3. NAVBAR (WITH RIGHT TELEGRAM ICON + LOGIN BUTTON)
+       ===================================================================== */
+    .our-navbar {
+      background: var(--navbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      height: 64px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+    }
+
+    .our-navbar .logo {
+      height: 40px;
+      width: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--gold-main);
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--btn-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .site-logo-badge {
+      background: var(--btn-gold);
+      color: #06132b !important;
+      -webkit-text-fill-color: #06132b !important;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 768px) {
+      .site-logo { font-size: 1.05rem; }
+    }
+
+    .btn-login-tg {
+      background: var(--btn-gold);
+      color: #06132b;
+      border: none;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+      white-space: nowrap;
+    }
+    .btn-login-tg:hover {
+      background: var(--btn-gold-hover);
+      color: #06132b;
+      transform: translateY(-1px);
+    }
+
+    .nav-tg-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .nav-tg-icon-btn:hover {
+      background: #229ed9;
+      color: #ffffff;
+      border-color: #229ed9;
+      transform: scale(1.06);
+    }
+
+    /* =====================================================================
+       4. MAIN LAYOUT, SLIDER, TRUST BADGES & NOTICE/GAME CARDS
+       ===================================================================== */
+    .main-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 14px 42px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .hero-swiper {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 16px;
+    }
+    .hero-swiper .swiper-slide img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .hero-swiper .swiper-slide img { height: 170px; }
+    }
+
+    .trust-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .trust-pill {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-color);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .trust-pill i {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--btn-blue);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Notice & Quick-Jump Cards (Matching Image 3 Layout in Blue & Gold) */
+    .info-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .info-banner-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      border-left: 5px solid var(--gold-main);
+    }
+
+    .info-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .info-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--btn-blue);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.35);
+    }
+
+    .info-banner-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-color);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .info-banner-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-action-blue {
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, filter 0.2s;
+      flex-shrink: 0;
+    }
+    .btn-action-blue:hover {
+      color: var(--gold-light);
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       5. SECTION BANNER & GAME CARDS GRID
+       ===================================================================== */
+    .custom-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      width: 100%;
+      min-height: 54px;
+      margin: 6px 0 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .custom-banner-left,
+    .custom-banner-right {
+      flex: 1;
+      height: 38px;
+      background: var(--btn-gold);
+      clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+    }
+    .custom-banner-right {
+      transform: scaleX(-1);
+    }
+    .custom-banner-center {
+      padding: 6px 20px;
+      text-align: center;
+    }
+    .custom-banner-title {
+      color: var(--gold-main);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .custom-banner-des {
+      color: #e2e8f0;
+      font-size: 0.78rem;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 992px) {
+      .games-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+    @media (max-width: 576px) {
+      .games-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    }
+
+    .game-card {
+      background: var(--surface-card);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(251, 191, 36, 0.35);
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-main);
+      box-shadow: 0 14px 28px rgba(251, 191, 36, 0.28);
+    }
+
+    .game-card-thumb {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      margin-bottom: 8px;
+      background: #06132b;
+    }
+    .game-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .game-card:hover .game-card-thumb img {
+      transform: scale(1.06);
+    }
+
+    .game-discount-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .game-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-bottom: 8px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn-topup-card {
+      background: var(--btn-blue);
+      color: #fff;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 50px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: 100%;
+      transition: background 0.2s, color 0.2s;
+    }
+    .game-card:hover .btn-topup-card {
+      background: var(--btn-gold);
+      color: #06132b;
+    }
+
+    /* =====================================================================
+       6. TOP-UP DETAIL VIEW
+       ===================================================================== */
+    .step-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--btn-blue);
+      color: var(--gold-main);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--gold-main);
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-color);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 576px) {
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .package-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .package-item:hover {
+      border-color: var(--gold-main);
+      transform: translateY(-2px);
+    }
+    .package-item.selected {
+      background: var(--selected-bg) !important;
+      border-color: var(--gold-main);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.38);
+    }
+    .package-item .pkg-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .package-item .pkg-price {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--secondary-color);
+    }
+    .package-item.selected .pkg-price {
+      color: var(--gold-light);
+    }
+
+    .box-error {
+      border: 2px solid #ef4444 !important;
+      background-color: #fef2f2 !important;
+    }
+
+    .sticky-payment {
+      position: sticky;
+      bottom: 0;
+      z-index: 999;
+      background: rgba(6, 19, 43, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 12px 16px;
+      color: #fff;
+    }
+
+    /* =====================================================================
+       7. FOOTER
+       ===================================================================== */
+    .site-footer {
+      background: #040d1e;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 26px 16px 20px;
+      margin-top: auto;
+    }
+    .payment-accepted {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pay-badge {
+      background: #ffffff;
+      color: #06132b;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-main);
+    }
+    .site-social a {
+      color: #cbd5e1;
+      font-size: 1.15rem;
+      margin-left: 12px;
+      transition: color 0.2s;
+    }
+    .site-social a:hover {
+      color: var(--gold-main);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Progress Bar -->
+  <div id="nav-progress" class="nav-progress" aria-hidden="true"></div>
+
+  <!-- Christmas Lights & Snowfall -->
+  <div class="christmas-lights" id="christmasLights" aria-hidden="true">
+    <svg class="christmas-lights__wire" viewBox="0 0 1000 18" preserveAspectRatio="none">
+      <path d="M0 0Q125 32 250 0Q375 32 500 0Q625 32 750 0Q875 32 1000 0" />
+    </svg>
+  </div>
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar our-navbar" id="mainNavbar">
+      <div class="container d-flex align-items-center justify-content-between gap-2" style="max-width: 1120px;">
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0 p-0" href="#" id="brandHomeLink">
+          <button type="button" id="backBtn" class="btn btn-sm text-white p-1 me-1 d-none" aria-label="Back">
+            <i class="fa-solid fa-arrow-left fs-5"></i>
+          </button>
+          <img
+            src="images/logo.webp"
+            alt="SOEUNZ TOP-UP Logo"
+            class="logo"
+          />
+          <span class="site-logo">
+            SZ
+            <span class="site-logo-badge">TOP-UP</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-login-tg" data-mdb-ripple-init data-mdb-modal-init data-mdb-target="#tgLoginModal">
+            <i class="fa-brands fa-telegram"></i>
+            <span>ចូលតាម Telegram</span>
+          </button>
+
+          <a
+            href="https://t.me/sengsoeun"
+            target="_blank"
+            rel="noopener"
+            class="nav-tg-icon-btn"
+            aria-label="Telegram Channel"
+            title="Telegram"
+          >
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: ទំព័រដើម (HOME VIEW)
+       ===================================================================== -->
+  <main class="main-wrapper" id="homeView">
+    <!-- Hero Banner Slider -->
+    <div class="swiper hero-swiper" id="heroSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="images/Banner1.webp" alt="SOEUNZ TOP-UP Banner 1" />
+        </div>
+        <div class="swiper-slide">
+          <img src="images/Banner2.webp" alt="SOEUNZ TOP-UP Banner 2" />
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+      <div class="trust-pill">
+        <i class="fa-solid fa-bolt"></i>
+        <span>សេវារហ័ស ២៤/៧</span>
+      </div>
+      <div class="trust-pill">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>សុវត្ថិភាព ១០០%</span>
+      </div>
+    </div>
+
+    <!-- Notice & Game Quick-Jump Cards (Matching Image 3) -->
+    <div class="info-cards-stack">
+      <div class="info-banner-card">
+        <div class="info-banner-left">
+          <div class="info-icon-circle">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <div>
+            <div class="info-banner-title">សេចក្តីជូនដំណឹង</div>
+            <div class="info-banner-sub">សូមពិនិត្យ Player ID ឱ្យបានត្រឹមត្រូវ មុនបញ្ជាទិញ។</div>
+          </div>
+        </div>
+        <button type="button" class="btn-action-blue" data-mdb-ripple-init data-mdb-modal-init data-mdb-target="#noticeModal">
+          ព័ត៌មាន
+        </button>
+      </div>
+
+      <div class="info-banner-card">
+        <div class="info-banner-left">
+          <div class="info-icon-circle">
+            <i class="fa-regular fa-gem"></i>
+          </div>
+          <div>
+            <div class="info-banner-title">SOEUNZ TOP-UP / GAME</div>
+            <div class="info-banner-sub">ជ្រើសរើសហ្គេមដែលអ្នកចង់បញ្ចូលពេជ្រ ឬ Coins។</div>
+          </div>
+        </div>
+        <button type="button" class="btn-action-blue" id="scrollToGamesBtn">
+          មើលហ្គេម
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Banner -->
+    <div class="custom-banner" id="gamesSectionBanner">
+      <div class="custom-banner-left"></div>
+      <div class="custom-banner-center">
+        <div class="custom-banner-title">បញ្ជីហ្គេមពេញនិយម</div>
+        <div class="custom-banner-des">ជ្រើសរើសហ្គេមដើម្បីបញ្ចូល Diamonds / UC / Credits</div>
+      </div>
+      <div class="custom-banner-right"></div>
+    </div>
+
+    <!-- Game Cards Grid -->
+    <section class="games-grid" id="gamesGrid"></section>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: ទំព័របញ្ចូលហ្គេម (TOP-UP DETAIL VIEW)
+       ===================================================================== -->
+  <section id="topupView" class="d-none flex-column flex-grow-1">
+    <div class="main-wrapper">
+      <!-- Game Header Info -->
+      <div class="step-card d-flex align-items-center justify-content-between gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+          <img
+            id="selectedGameImg"
+            src=""
+            alt="Game Cover"
+            style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; border: 2px solid var(--gold-main);"
+          />
+          <div>
+            <h1 class="h5 fw-bold mb-1" id="selectedGameName">ឈ្មោះហ្គេម</h1>
+            <p class="text-muted small mb-0">បញ្ចូល ID ឱ្យបានត្រឹមត្រូវ ដើម្បីទទួលបានកញ្ចប់ដោយស្វ័យប្រវត្តិ។</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" id="backToHomeBtn">
+          <i class="fa-solid fa-arrow-left me-1"></i> ត្រឡប់ទៅបញ្ជីហ្គេម
+        </button>
+      </div>
+
+      <!-- Step 1: Enter Player ID -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">1</span>
+          <span class="step-title">បញ្ចូល Player ID / User ID</span>
+        </div>
+        <div class="row g-2">
+          <div class="col-12 col-md-7">
+            <input
+              type="text"
+              id="playerIdInput"
+              class="form-control form-control-lg"
+              placeholder="ឧទាហរណ៍៖ 123456789"
+            />
+          </div>
+          <div class="col-12 col-md-5 d-none" id="zoneIdWrapper">
+            <input
+              type="text"
+              id="zoneIdInput"
+              class="form-control form-control-lg"
+              placeholder="Zone / Server ID (ឧ. 2045)"
+            />
+          </div>
+        </div>
+        <div class="text-danger small mt-2 d-none" id="idErrorMsg">
+          <i class="fa-solid fa-circle-exclamation me-1"></i> សូមបញ្ចូល Player ID ឱ្យបានត្រឹមត្រូវជាមុនសិន!
+        </div>
+      </div>
+
+      <!-- Step 2: Select Package -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">2</span>
+          <span class="step-title">ជ្រើសរើសកញ្ចប់បញ្ចូល</span>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+        <div class="text-danger small mt-2 d-none" id="pkgErrorMsg">
+          <i class="fa-solid fa-circle-exclamation me-1"></i> សូមជ្រើសរើសកញ្ចប់បញ្ចូលណាមួយជាមុនសិន!
+        </div>
+      </div>
+
+      <!-- Step 3: Payment Method -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-badge">3</span>
+          <span class="step-title">ជ្រើសរើសវិធីទូទាត់</span>
+        </div>
+        <div class="d-flex align-items-center justify-content-between p-3 rounded-3 border" style="background: #f8fafc;">
+          <div class="d-flex align-items-center gap-3">
+            <span class="pay-badge" style="background: #e11d48; color: #fff; border: none; padding: 8px 12px;">KHQR</span>
+            <div>
+              <div class="fw-bold">ABA KHQR / Bakong</div>
+              <div class="small text-muted">ស្កេន QR ទូទាត់រហ័ស ២៤/៧</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-circle-check text-primary fs-5"></i>
+        </div>
+
+        <div class="form-check mt-3">
+          <input class="form-check-input" type="checkbox" id="agreeTerms" checked />
+          <label class="form-check-label small" for="agreeTerms">
+            ខ្ញុំយល់ព្រម និងបញ្ជាក់ថា Player ID ដែលបានបញ្ចូលគឺត្រឹមត្រូវ។
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky-payment">
+      <div class="container d-flex align-items-center justify-content-between gap-3" style="max-width: 1120px;">
+        <div>
+          <div class="small text-light opacity-75" id="selectedPkgLabel">មិនទាន់ជ្រើសរើសកញ្ចប់</div>
+          <div class="fw-bold fs-5" style="color: var(--gold-main);" id="totalPriceDisplay">$0.00</div>
+        </div>
+        <button
+          type="button"
+          id="buyNowBtn"
+          class="btn btn-lg px-4 fw-bold"
+          style="background: var(--btn-gold); color: #06132b; border: none; border-radius: 50px;"
+        >
+          ទិញឥឡូវនេះ
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODALS (NOTICE, TELEGRAM LOGIN & KHQR PAYMENT SUMMARY)
+       ===================================================================== -->
+  <!-- Notice Modal -->
+  <div class="modal fade" id="noticeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header" style="background: var(--btn-blue); color: #fff;">
+          <h5 class="modal-title"><i class="fa-solid fa-bullhorn me-2 text-warning"></i>សេចក្តីជូនដំណឹង</h5>
+          <button type="button" class="btn-close btn-close-white" data-mdb-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="mb-2">• សូមពិនិត្យ <strong>Player ID</strong> និង <strong>Server/Zone ID</strong> ឱ្យបានច្បាស់លាស់មុនពេលទូទាត់។</p>
+          <p class="mb-0">• បញ្ចូលរហ័ស ២៤/៧ តាមរយៈ <strong>KHQR / ABA</strong> ជាមួយ <strong>SOEUNZ TOP-UP</strong>។</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram Login Modal -->
+  <div class="modal fade" id="tgLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header" style="background: var(--btn-blue); color: #fff;">
+          <h5 class="modal-title"><i class="fa-brands fa-telegram me-2"></i>ចូលគណនី SOEUNZ TOP-UP</h5>
+          <button type="button" class="btn-close btn-close-white" data-mdb-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <p class="mb-3">ចូលគណនីតាម Telegram Bot របស់ <strong>SOEUNZ TOP-UP</strong> ដើម្បីតាមដានប្រវត្តិបញ្ចូលហ្គេមរបស់អ្នក។</p>
+          <a href="https://t.me/" target="_blank" rel="noopener" class="btn w-100 fw-bold" style="background: var(--btn-gold); color: #06132b; border: none; border-radius: 50px; padding: 10px;">
+            បើក Telegram Bot
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order / KHQR Payment Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header" style="background: var(--btn-blue); color: #fff;">
+          <h5 class="modal-title"><i class="fa-solid fa-qrcode me-2 text-warning"></i>ស្កេន KHQR ដើម្បីទូទាត់</h5>
+          <button type="button" class="btn-close btn-close-white" data-mdb-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center" id="orderSummaryBody"></div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-mdb-dismiss="modal">បិទ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container" style="max-width: 1120px;">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div>
+          <div class="fw-bold mb-1" style="color: var(--gold-main);">SOEUNZ TOP-UP</div>
+          <div class="small">© 2026 SOEUNZ TOP-UP. រក្សាសិទ្ធិគ្រប់យ៉ាង។</div>
+        </div>
+
+        <div class="payment-accepted">
+          <span class="small">ទទួលការទូទាត់៖</span>
+          <span class="pay-badge">ABA PAY</span>
+          <span class="pay-badge">KHQR</span>
+        </div>
+
+        <div class="site-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/mdb-ui-kit@9.3.0/js/mdb.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.3.0/swiper-bundle.min.js"></script>
+
+  <script>
+    const GAMES_DATA = [
+      {
+        id: 'mlbb',
+        name: 'Mobile Legends (Global)',
+        tag: '-$0.15',
+        needsZone: true,
+        image: 'images/mlbb.png',
+        packages: [
+          { name: 'Weekly Diamond Pass', price: 1.45 },
+          { name: '86 Diamonds', price: 1.25 },
+          { name: '172 Diamonds', price: 2.45 },
+          { name: '257 Diamonds', price: 3.65 },
+          { name: '706 Diamonds', price: 9.80 },
+          { name: '2195 Diamonds', price: 29.50 }
+        ]
+      },
+      {
+        id: 'freefire',
+        name: 'Free Fire (SG / KH)',
+        tag: '-$0.10',
+        needsZone: false,
+        image: 'images/freefire.jpg',
+        packages: [
+          { name: '100 Diamonds', price: 0.95 },
+          { name: '310 Diamonds', price: 2.85 },
+          { name: '520 Diamonds', price: 4.75 },
+          { name: '1060 Diamonds', price: 9.50 },
+          { name: '2180 Diamonds', price: 19.00 },
+          { name: 'Weekly Membership', price: 1.65 }
+        ]
+      },
+      {
+        id: 'pubgm',
+        name: 'PUBG Mobile (Global)',
+        tag: '-$0.15',
+        needsZone: false,
+        image: 'images/pubg.webp',
+        packages: [
+          { name: '60 UC', price: 0.90 },
+          { name: '325 UC', price: 4.50 },
+          { name: '660 UC', price: 8.95 },
+          { name: '1800 UC', price: 22.50 },
+          { name: '3850 UC', price: 44.50 },
+          { name: '8100 UC', price: 89.00 }
+        ]
+      },
+      {
+        id: 'hok',
+        name: 'Blood Strike',
+        tag: '-$0.10',
+        needsZone: false,
+        image: 'images/bloodstrike.jpg',
+        packages: [
+          { name: '80 Tokens', price: 0.95 },
+          { name: '240 Tokens', price: 2.80 },
+          { name: '400 Tokens', price: 4.65 },
+          { name: '800 Tokens', price: 9.25 },
+          { name: '2400 Tokens', price: 27.50 },
+          { name: 'Weekly Card Plus', price: 2.50 }
+        ]
+      },
+      {
+        id: 'genshin',
+        name: 'ROS Hariki',
+        tag: 'HOT',
+        needsZone: true,
+        image: 'images/hariki.jpg',
+        packages: [
+          { name: 'Blessing of the Welkin Moon', price: 4.40 },
+          { name: '60 Genesis Crystals', price: 0.95 },
+          { name: '300+30 Crystals', price: 4.50 },
+          { name: '980+110 Crystals', price: 13.50 },
+          { name: '1980+260 Crystals', price: 28.90 },
+          { name: '6480+1600 Crystals', price: 89.90 }
+        ]
+      },
+      {
+        id: 'valorant',
+        name: 'ROS Angkor',
+        tag: 'FAST',
+        needsZone: false,
+        image: 'images/rosangkor.jpg',
+        packages: [
+          { name: '475 VP', price: 4.75 },
+          { name: '1000 VP', price: 9.50 },
+          { name: '2050 VP', price: 19.00 },
+          { name: '3650 VP', price: 33.50 },
+          { name: '5350 VP', price: 48.00 },
+          { name: '11000 VP', price: 95.00 }
+        ]
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initChristmasEffects();
+
+      if (window.Swiper) {
+        new Swiper('#heroSwiper', {
+          loop: true,
+          autoplay: { delay: 3500, disableOnInteraction: false },
+          pagination: { el: '.swiper-pagination', clickable: true }
+        });
+      }
+
+      renderGamesGrid();
+      setupQuickActions();
+      setupTopupInteractions();
+    });
+
+    function initChristmasEffects() {
+      const lightsContainer = document.getElementById('christmasLights');
+      const navbar = document.getElementById('mainNavbar');
+      const snowContainer = document.getElementById('snowContainer');
+
+      function updateHangPosition() {
+        if (!lightsContainer || !navbar) return;
+        const bottom = Math.round(navbar.getBoundingClientRect().bottom);
+        lightsContainer.style.setProperty('--xmas-hang', `${Math.max(bottom, 0)}px`);
+      }
+
+      if (lightsContainer) {
+        const colors = ['red', 'gold', 'cyan', 'emerald'];
+        for (let i = 0; i < 24; i++) {
+          const bulb = document.createElement('span');
+          const leftPercent = ((i + 0.5) / 24) * 100;
+          const wave = Math.abs(((i % 6) - 2.5)) * 2.4;
+          bulb.className = `christmas-bulb ${colors[i % colors.length]}`;
+          bulb.style.left = `${leftPercent}%`;
+          bulb.style.top = `${6 + wave}px`;
+          bulb.style.animationDelay = `${-(i * 0.14).toFixed(2)}s`;
+          lightsContainer.appendChild(bulb);
+        }
+        updateHangPosition();
+        window.addEventListener('scroll', updateHangPosition, { passive: true });
+        window.addEventListener('resize', updateHangPosition);
+      }
+
+      if (snowContainer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const count = window.innerWidth < 576 ? 18 : 30;
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          const size = (Math.random() * 4 + 3).toFixed(1);
+          flake.className = 'snowflake';
+          flake.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+          flake.style.width = `${size}px`;
+          flake.style.height = `${size}px`;
+          flake.style.opacity = (Math.random() * 0.5 + 0.35).toFixed(2);
+          flake.style.animationDuration = `${(Math.random() * 8 + 9).toFixed(1)}s`;
+          flake.style.animationDelay = `${-(Math.random() * 12).toFixed(1)}s`;
+          snowContainer.appendChild(flake);
+        }
+      }
+    }
+
+    function triggerProgressBar() {
+      const bar = document.getElementById('nav-progress');
+      if (!bar) return;
+      bar.setAttribute('data-active', '');
+      bar.style.width = '65%';
+      setTimeout(() => {
+        bar.style.width = '100%';
+        setTimeout(() => {
+          bar.removeAttribute('data-active');
+          bar.style.width = '0';
+        }, 200);
+      }, 180);
+    }
+
+    let currentGame = null;
+    let selectedPackage = null;
+
+    function renderGamesGrid() {
+      const grid = document.getElementById('gamesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = GAMES_DATA.map((game) => `
+        <div class="game-card" data-game-id="${game.id}">
+          <div>
+            <div class="game-card-thumb">
+              <img src="${game.image}" alt="${game.name}" loading="lazy" />
+              ${game.tag ? `<span class="game-discount-tag">${game.tag}</span>` : ''}
+            </div>
+            <div class="game-title">${game.name}</div>
+          </div>
+          <button type="button" class="btn-topup-card">បញ្ចូលឥឡូវ</button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.game-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          openGameTopup(card.getAttribute('data-game-id'));
+        });
+      });
+    }
+
+    function openGameTopup(gameId) {
+      const game = GAMES_DATA.find((g) => g.id === gameId);
+      if (!game) return;
+
+      triggerProgressBar();
+      currentGame = game;
+      selectedPackage = null;
+
+      document.getElementById('selectedGameImg').src = game.image;
+      document.getElementById('selectedGameName').textContent = game.name;
+      document.getElementById('playerIdInput').value = '';
+      document.getElementById('zoneIdInput').value = '';
+      document.getElementById('playerIdInput').classList.remove('box-error');
+      document.getElementById('idErrorMsg').classList.add('d-none');
+      document.getElementById('pkgErrorMsg').classList.add('d-none');
+      document.getElementById('selectedPkgLabel').textContent = 'មិនទាន់ជ្រើសរើសកញ្ចប់';
+      document.getElementById('totalPriceDisplay').textContent = '$0.00';
+
+      const zoneWrapper = document.getElementById('zoneIdWrapper');
+      if (game.needsZone) {
+        zoneWrapper.classList.remove('d-none');
+      } else {
+        zoneWrapper.classList.add('d-none');
+      }
+
+      const pkgGrid = document.getElementById('packagesGrid');
+      pkgGrid.innerHTML = game.packages.map((pkg, idx) => `
+        <div class="package-item" data-pkg-index="${idx}">
+          <div class="pkg-name">${pkg.name}</div>
+          <div class="pkg-price">$${pkg.price.toFixed(2)}</div>
+        </div>
+      `).join('');
+
+      pkgGrid.querySelectorAll('.package-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          pkgGrid.querySelectorAll('.package-item').forEach((el) => el.classList.remove('selected'));
+          item.classList.add('selected');
+          const idx = Number(item.getAttribute('data-pkg-index'));
+          selectedPackage = game.packages[idx];
+          document.getElementById('pkgErrorMsg').classList.add('d-none');
+          document.getElementById('selectedPkgLabel').textContent = selectedPackage.name;
+          document.getElementById('totalPriceDisplay').textContent = `$${selectedPackage.price.toFixed(2)}`;
+        });
+      });
+
+      document.getElementById('homeView').classList.add('d-none');
+      document.getElementById('topupView').classList.remove('d-none');
+      document.getElementById('topupView').classList.add('d-flex');
+      document.getElementById('backBtn').classList.remove('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToHome() {
+      triggerProgressBar();
+      document.getElementById('topupView').classList.add('d-none');
+      document.getElementById('topupView').classList.remove('d-flex');
+      document.getElementById('homeView').classList.remove('d-none');
+      document.getElementById('backBtn').classList.add('d-none');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupQuickActions() {
+      const scrollBtn = document.getElementById('scrollToGamesBtn');
+      if (scrollBtn) {
+        scrollBtn.addEventListener('click', () => {
+          const target = document.getElementById('gamesSectionBanner') || document.getElementById('gamesGrid');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+    }
+
+    function setupTopupInteractions() {
+      document.getElementById('backToHomeBtn').addEventListener('click', backToHome);
+      document.getElementById('backBtn').addEventListener('click', backToHome);
+      document.getElementById('brandHomeLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        backToHome();
+      });
+
+      document.getElementById('buyNowBtn').addEventListener('click', () => {
+        const playerId = document.getElementById('playerIdInput').value.trim();
+        const zoneId = document.getElementById('zoneIdInput').value.trim();
+        const agreed = document.getElementById('agreeTerms').checked;
+
+        let valid = true;
+
+        if (!playerId || (currentGame?.needsZone && !zoneId)) {
+          document.getElementById('playerIdInput').classList.add('box-error');
+          document.getElementById('idErrorMsg').classList.remove('d-none');
+          valid = false;
+        } else {
+          document.getElementById('playerIdInput').classList.remove('box-error');
+          document.getElementById('idErrorMsg').classList.add('d-none');
+        }
+
+        if (!selectedPackage) {
+          document.getElementById('pkgErrorMsg').classList.remove('d-none');
+          valid = false;
+        }
+
+        if (!agreed) {
+          alert('សូមធីកយល់ព្រមលើលក្ខខណ្ឌជាមុនសិន!');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const fullId = currentGame.needsZone ? `${playerId} (${zoneId})` : playerId;
+        const summaryHtml = `
+          <div class="mb-3">
+            <span class="badge bg-danger px-3 py-2 mb-2">KHQR PAYMENT</span>
+            <h6 class="fw-bold mb-1">${currentGame.name}</h6>
+            <div class="small text-muted">Player ID: <strong>${fullId}</strong></div>
+            <div class="small text-muted">កញ្ចប់: <strong>${selectedPackage.name}</strong></div>
+          </div>
+          <div class="p-3 rounded-3 border bg-light d-inline-block mb-3">
+            <img src="https://placehold.co/200x200/ffffff/06132b?text=SOEUNZ+KHQR" alt="KHQR Code" style="width: 180px; height: 180px; border-radius: 8px;" />
+          </div>
+          <div class="fs-5 fw-bold mb-1" style="color: var(--secondary-color);">តម្លៃត្រូវទូទាត់៖ $${selectedPackage.price.toFixed(2)}</div>
+          <p class="small text-muted mb-0">សូមស្កេន KHQR ខាងលើដោយប្រើកម្មវិធីធនាគារណាមួយ (ABA, ACLEDA, Wing...)។</p>
+        `;
+
+        document.getElementById('orderSummaryBody').innerHTML = summaryHtml;
+        const orderModal = new mdb.Modal(document.getElementById('orderModal'));
+        orderModal.show();
+      });
+    }
+  </script>
+</body>
+
+</html>
